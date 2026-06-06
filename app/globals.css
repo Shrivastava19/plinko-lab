@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Default: Dark Theme (Neon Violet) */
+  --bg-primary: #0b0f19;
+  --bg-secondary: #111827;
+  --border-color: #312e81;
+  --text-primary: #f3e8ff;
+  --text-secondary: #a5b4fc;
+  --accent-color: #7c3aed;
+  --accent-hover: #8b5cf6;
+  --accent-active: #6d28d9;
+  --accent-glow: rgba(124, 58, 237, 0.45);
+  --board-bg-start: #0f0c29;
+  --board-bg-end: #24243e;
+  --peg-color-start: #c4b5fd;
+  --peg-color-end: #5b21b6;
+  --glow-color: #7c3aed;
+  --ball-color-start: #f3e8ff;
+  --ball-color-end: #4c1d95;
+  --ball-glow: #a855f7;
+}
+
+[data-theme="light"] {
+  /* Solar Breeze Theme */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --border-color: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-color: #4f46e5;
+  --accent-hover: #6366f1;
+  --accent-active: #4338ca;
+  --accent-glow: rgba(79, 70, 229, 0.25);
+  --board-bg-start: #f1f5f9;
+  --board-bg-end: #e2e8f0;
+  --peg-color-start: #818cf8;
+  --peg-color-end: #3730a3;
+  --glow-color: #4f46e5;
+  --ball-color-start: #e0e7ff;
+  --ball-color-end: #312e81;
+  --ball-glow: #6366f1;
+}
+
+[data-theme="dungeon"] {
+  /* Amber Dungeon Theme */
+  --bg-primary: #0c0a09;
+  --bg-secondary: #1c1917;
+  --border-color: #7c2d12;
+  --text-primary: #fdba74;
+  --text-secondary: #a8a29e;
+  --accent-color: #c2410c;
+  --accent-hover: #ea580c;
+  --accent-active: #9a3412;
+  --accent-glow: rgba(194, 65, 12, 0.45);
+  --board-bg-start: #1c0c02;
+  --board-bg-end: #0c0500;
+  --peg-color-start: #fdbb74;
+  --peg-color-end: #b45309;
+  --glow-color: #ea580c;
+  --ball-color-start: #ffedd5;
+  --ball-color-end: #7c2d12;
+  --ball-glow: #f97316;
+}
+
+[data-theme="cyberpunk"] {
+  /* Golden Cyberpunk Theme */
+  --bg-primary: #030712;
+  --bg-secondary: #0f172a;
+  --border-color: #854d0e;
+  --text-primary: #fef08a;
+  --text-secondary: #eab308;
+  --accent-color: #ca8a04;
+  --accent-hover: #eab308;
+  --accent-active: #a16207;
+  --accent-glow: rgba(234, 179, 8, 0.45);
+  --board-bg-start: #020617;
+  --board-bg-end: #1e1b4b;
+  --peg-color-start: #fde047;
+  --peg-color-end: #854d0e;
+  --glow-color: #eab308;
+  --ball-color-start: #fef9c3;
+  --ball-color-end: #713f12;
+  --ball-glow: #fbbf24;
+}
+
+* {
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+input[type="range"] {
+  cursor: pointer;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.5;
+}
+
+/* Theme utility classes for Tailwind integration */
+.theme-bg-primary {
+  background-color: var(--bg-primary);
+}
+.theme-bg-secondary {
+  background-color: var(--bg-secondary);
+}
+.theme-border {
+  border-color: var(--border-color);
+}
+.theme-text-primary {
+  color: var(--text-primary);
+}
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+.theme-accent {
+  background-color: var(--accent-color);
+}
+.theme-accent-hover:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+.theme-accent-active:active:not(:disabled) {
+  background-color: var(--accent-active);
+}
+.theme-btn-hover:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+.theme-glow {
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+.theme-border-glow {
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+.theme-accent-glow {
+  box-shadow: 0 0 25px var(--accent-glow);
+}
